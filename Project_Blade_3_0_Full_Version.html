@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Blade 3.0 產品企劃報告 - 完整整合版</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #f43f5e;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+            --light-text: #f1f5f9;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Noto Sans TC", sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            line-height: 1.7;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        }
+        .hero h1 { font-size: 3.5rem; margin: 0; letter-spacing: -1px; }
+        .hero p { font-size: 1.25rem; opacity: 0.8; margin-top: 15px; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            z-index: 1000;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        nav a {
+            color: var(--light-text);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: var(--accent); }
+
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+
+        /* Card System */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+        }
+        h2 { color: var(--primary); font-size: 2rem; border-left: 6px solid var(--accent); padding-left: 20px; margin-bottom: 30px; }
+        h3 { color: var(--secondary); margin-top: 0; font-size: 1.4rem; }
+
+        /* Executive Summary Style */
+        .summary-card {
+            background: linear-gradient(145deg, #ffffff, #fff5f6);
+            border: 2px solid #fee2e2;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .summary-item {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+        .summary-item h4 { color: var(--accent); margin-top: 0; text-transform: uppercase; font-size: 0.9rem; }
+
+        /* Table Style */
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th { background: var(--primary); color: white; padding: 15px; text-align: left; }
+        td { padding: 15px; border-bottom: 1px solid #e2e8f0; font-size: 0.95rem; }
+        tr:nth-child(even) { background: #f8fafc; }
+
+        /* Deep Spec Internal Styles */
+        .step-container { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+        .step { background: #f1f5f9; padding: 20px; border-radius: 12px; border-left: 4px solid var(--primary); color: var(--text); }
+        .step-title { font-weight: 700; display: block; margin-bottom: 5px; color: var(--primary); }
+        .pain-point { color: #be123c; font-size: 0.9rem; font-weight: bold; }
+        
+        .recommendation-box { background: #fff1f2; border: 2px dashed var(--accent); padding: 25px; border-radius: 12px; margin: 20px 0; color: var(--text); }
+        
+        .prd-tag { background: var(--accent); color: white; padding: 3px 10px; border-radius: 6px; font-size: 0.8rem; margin-right: 10px; vertical-align: middle; }
+        
+        .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+        .model-card { border: 1px solid var(--border); padding: 20px; border-radius: 12px; transition: 0.3s; background: rgba(255,255,255,0.05); }
+        .model-card:hover { border-color: var(--accent); box-shadow: 0 5px 15px rgba(244, 63, 94, 0.1); }
+        .badge { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; margin-left: 8px; }
+
+        /* Matrix */
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: #e2e8f0;
+            padding: 10px;
+            border-radius: 12px;
+        }
+        .matrix-item { background: white; padding: 20px; min-height: 150px; }
+        .qw { background: #dcfce7; } .st { background: #dbeafe; }
+
+        /* Deep Spec Highlight */
+        .deep-spec-section {
+            background: var(--primary);
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+        }
+        .deep-spec-section h2 { color: white; border-left-color: var(--accent); }
+        .deep-spec-section h3 { color: var(--accent); border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; margin-top: 40px; }
+        .deep-spec-section td { color: #cbd5e1; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .deep-spec-section th { background: rgba(255,255,255,0.1); }
+
+        footer { text-align: center; padding: 60px; color: #94a3b8; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>Project Blade 3.0</h1>
+        <p>AI 策略對話引擎：專為 4A 廣告企劃打造的邏輯磨刀石，將混沌需求轉化為精確洞察。</p>
+        <div style="margin-top: 30px;">版本 3.0 | 2026-03-13 | 核心目標：過件率提升</div>
+    </header>
+
+    <nav>
+        <a href="#summary">⭐ 核心分析</a>
+        <a href="#discover">🔍 發現階段</a>
+        <a href="#define">🎯 定義階段</a>
+        <a href="#develop">💡 開發規劃</a>
+        <a href="#deep-spec">🚀 3.0 深度規格</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- 最佳切入點分析 -->
+        <section id="summary" class="card summary-card">
+            <h2>⭐ 最佳切入點分析 (Executive Summary)</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <h4>目標 TA 是誰</h4>
+                    <p><strong>資深策略指導 Zoey</strong>。她面對大規模數據滲透與邏輯嚴密度的高壓挑戰，需要「非人類」的對抗性思考。</p>
+                </div>
+                <div class="summary-item">
+                    <h4>機會在哪裡</h4>
+                    <p>4A 代理商目前的痛點在於<strong>「模型間的邏輯斷層」</strong>。STP 產出的定位往往無法有效延續到 Brand Essence 與消費者旅程中。</p>
+                </div>
+                <div class="summary-item">
+                    <h4>切入點是什麼</h4>
+                    <p><strong>「Brief 診斷與自動模型推薦系統」</strong>。讓 AI 在第一時間指出需求矛盾，並推薦最適策略路徑。</p>
+                </div>
+            </div>
+            <div style="margin-top: 30px; padding: 20px; background: var(--primary); color: white; border-radius: 12px;">
+                <strong>核心邏輯鏈：</strong> <br>
+                解析混亂 Brief ➔ 推薦最適模型 ➔ 跨模型參數聯動 ➔ 犀利邏輯 Roast ➔ 產出高過件率論述。
+            </div>
+        </section>
+
+        <!-- 發現與定義階段 -->
+        
+
+        <!-- 深度規格區塊 -->
+        <section id="discover" class="card">
+            <h2>🔍 Discover：理解用戶與場景</h2>
+            <h3>Persona Table</h3>
+            <table>
+                <tr>
+                    <th>維度</th>
+                    <th>核心 TA: 資深策略 Zoey</th>
+                    <th>次要 TA: 新銳 Planner</th>
+                </tr>
+                <tr>
+                    <td>任務動機</td>
+                    <td>確保策略邏輯無懈可擊，追求 Insight 深度</td>
+                    <td>快速完成資料蒐集，學習模型套用</td>
+                </tr>
+                <tr>
+                    <td>核心痛點</td>
+                    <td>邏輯盲點、創意部不買單、數據溺水</td>
+                    <td>不知如何選擇合適模型、報告寫不完</td>
+                </tr>
+                <tr>
+                    <td>SIZE</td>
+                    <td>中 (決策層)</td>
+                    <td>大 (執行層)</td>
+                </tr>
+            </table>
+
+            <h3>User Journey Map (概覽)</h3>
+            <table>
+                <tr><th>階段</th><th>行為</th><th>情緒</th><th>關鍵痛點</th></tr>
+                <tr><td>需求解析</td><td>拆解混亂 Brief</td><td>😐</td><td>客戶目標與現狀矛盾</td></tr>
+                <tr><td>資料滲透</td><td>跨報告分析趨勢</td><td>😫</td><td>300頁 PDF 看不完</td></tr>
+                <tr><td>建模/對話</td><td>產出 STP/金字塔</td><td>🤔</td><td>模型間邏輯無法聯動</td></tr>
+                <tr><td>犀利 Roast</td><td>邏輯壓力測試</td><td>😡</td><td>提案前被自己問倒</td></tr>
+            </table>
+
+            <h3>旅程細節展開</h3>
+            <details>
+                <summary>階段：資料滲透 (Data Synthesis)</summary>
+                <p><strong>Doing:</strong> 將 5 份不同來源的報告（尼爾森、輿情、市調）上傳至系統。</p>
+                <p><strong>Problem:</strong> 資料雜亂且數據互斥，人工難以在 48 小時內抓出交叉洞察。</p>
+            </details>
+            <details>
+                <summary>階段：犀利 Roast (Logic Stress Test)</summary>
+                <p><strong>Doing:</strong> 點擊「Challenger Mode」，由 AI 模擬難搞客戶進行質疑。</p>
+                <p><strong>Problem:</strong> 通常要到比稿當天被客戶問倒才發現論述有跳躍。</p>
+            </details>
+        </section>
+
+<section id="define" class="card">
+            <h2>🎯 Define：收斂問題與 HMW</h2>
+            <table>
+                <tr><th>編號</th><th>痛點描述</th><th>HMW 問題</th><th>優先級</th></tr>
+                <tr><td>P1</td><td>Brief 需求與市場預算矛盾</td><td>我們可以如何讓 AI 在解析階段就識別 Brief 衝突？</td><td>高</td></tr>
+                <tr><td>P2</td><td>模型套用流於形式，無法聯動</td><td>我們可以如何實現 STP 的關鍵字自動同步至 Brand Essence？</td><td>最高</td></tr>
+                <tr><td>P3</td><td>論述存在思維盲點</td><td>我們可以如何讓 AI 以「犀利語氣」揭露邏輯斷層？</td><td>高</td></tr>
+            </table>
+        </section>
+
+<section id="develop" class="card">
+            <h2>💡 Develop：開發與 MVP 範圍</h2>
+            <h3>Impact / Effort 矩陣</h3>
+            <div class="matrix-grid">
+                <div class="matrix-item qw"><strong>立即執行 (Quick Win)</strong><br>犀利 Roast 語法庫<br>STP 靜態模板</div>
+                <div class="matrix-item st"><strong>規劃執行 (Strategic)</strong><br>跨模型參數聯動引擎<br>多源報告語意合成器</div>
+                <div class="matrix-item"><strong>有空再做</strong><br>自動生成 PPT 圖表</div>
+                <div class="matrix-item"><strong>暫不考慮</strong><br>VR 擬真提案模擬</div>
+            </div>
+
+            <h3>MVP 範圍定義</h3>
+            <table>
+                <tr><th>類別</th><th>MVP 必須有</th><th>V2 加入</th></tr>
+                <tr><td>核心功能</td><td>Brief 診斷、模型推薦、犀利 Roast</td><td>API 連網輿情補強</td></tr>
+                <tr><td>模型支援</td><td>Golden Circle, STP, Brand Essence, CJ</td><td>5C, AISAS, SWOT</td></tr>
+            </table>
+        </section>
+
+<section id="deep-spec" class="card deep-spec-section">
+            <h2>🚀 Project Blade 3.0 深度規格文件</h2>
+            
+            <h3>1. 策略工作完整流與 AI 協同深度分析</h3>
+            <div class="step-container">
+                <div class="step">
+                    <span class="step-title">第一階段：需求解析 (Brief Diagnosis)</span>
+                    分析客戶 Brief 的目標完整度。
+                    <div class="pain-point">痛點：客戶目標與預算/現狀矛盾（e.g. 預算 10 萬要全台知名）。</div>
+                    <strong>AI 行為：</strong>執行語意衝突檢查，自動標註「高風險目標」。
+                </div>
+                <div class="step">
+                    <span class="step-title">第二階段：模型推薦 (Model Matching) <span class="badge">核心功能</span></span>
+                    根據需求屬性推薦最適路徑。
+                    <div class="pain-point">痛點：Planner 容易陷入慣用模型（習慣只用 SWOT）。</div>
+                    <strong>AI 行為：</strong>分析任務動機，推薦 <strong>Golden Circle + Brand Essence</strong> (定位題) 或 <strong>TOWS + STP</strong> (競爭題)。
+                </div>
+                <div class="step">
+                    <span class="step-title">第三階段：資料合成與洞察挖掘 (Synthesis)</span>
+                    跨報告數據比對與隱藏洞察發現。
+                    <div class="pain-point">痛點：300 頁報告看完天黑，且看不出數據間的矛盾。</div>
+                    <strong>AI 行為：</strong>跨檔案索引，指出 A 報告與 B 報告對同一受眾的結論差異。
+                </div>
+                <div class="step">
+                    <span class="step-title">第四階段：壓力測試與邏輯 Roast (Logic Stress Test)</span>
+                    確保論述無懈可擊。
+                    <div class="pain-point">痛點：提案前總有邏輯盲點，直到提案被客戶問倒。</div>
+                    <strong>AI 行為：</strong>扮演「黑粉模式」對論述中的邏輯跳躍點進行攻擊。
+                </div>
+            </div>
+
+            <h3>2. 智能模型建議引擎：核心邏輯</h3>
+            <div class="recommendation-box">
+                <strong>Brief 解析與推薦機制示範：</strong><br>
+                當 AI 偵測到 Brief 關鍵字為 [品牌老化, Z世代溝通, 價值觀模糊]：<br>
+                ➔ <strong>系統優先推薦：</strong> 1. Golden Circle | 2. Brand Essence Pyramid | 3. Consumer Journey。
+            </div>
+            <table>
+                <tr><th>模型</th><th>核心 AI 邏輯</th><th>擴充模型支援</th></tr>
+                <tr>
+                    <td><strong>Golden Circle</strong></td>
+                    <td>由 What 向 Why 推導。若 Why 太空洞，AI 會強制要求結合社會趨勢數據。</td>
+                    <td>Simon Sinek Why Discovery</td>
+                </tr>
+                <tr>
+                    <td><strong>STP</strong></td>
+                    <td><strong>細分邏輯</strong>：基於「生活張力 (Tension)」。AI 會運算 3 種不同的市場切入角。</td>
+                    <td>6D Segmentation</td>
+                </tr>
+                <tr>
+                    <td><strong>Brand Essence</strong></td>
+                    <td>驗證金字塔層級間的「必然性」。若底層特色無法支撐頂層個性，系統會亮紅燈。</td>
+                    <td>Aaker's Brand Identity</td>
+                </tr>
+                <tr>
+                    <td><strong>Consumer Journey</strong></td>
+                    <td>模擬實體與數位生活路徑，自動標註「決策關鍵點 (Micro-Moments)」。</td>
+                    <td>5A Journey / Flywheel</td>
+                </tr>
+            </table>
+
+            <h3>3. 深度 PRD 規格 (Functional Specs)</h3>
+            <div class="spec-grid">
+                <div class="model-card">
+                    <span class="prd-tag">PRD-F01</span><strong>跨模型參數同步引擎</strong>
+                    <p>當 Zoey 在 STP 修改了目標對象，系統必須提示：『目標對象已變，Brand Essence 中的 "情緒利益" 可能失效，是否重新生成？』</p>
+                </div>
+                <div class="model-card">
+                    <span class="prd-tag">PRD-F02</span><strong>外部輿情自動補強 (API)</strong>
+                    <p>在執行 Consumer Journey 建模時，AI 自動調用社群媒體 API，抓取該目標對象目前的「熱議痛點」進行即時補強。</p>
+                </div>
+                <div class="model-card">
+                    <span class="prd-tag">PRD-F03</span><strong>多維度 Roast 語法庫</strong>
+                    <p>提供三個等級的挑戰語氣：1. 內部討論(溫和) 2. 創意總監(挑剔) 3. 難搞客戶(犀利)。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 原有的 KPI 區塊 -->
+        <section class="card">
+            <h2>📊 成功指標 (KPI)</h2>
+            <ul>
+                <li><strong>創意買單率：</strong> 策略 Insight 被創意部轉化為 Big Idea 的比例 > 80%。</li>
+                <li><strong>產出效率：</strong> 單份策略論述初稿由 48 小時降至 4 小時。</li>
+                <li><strong>提案勝率：</strong> 代理商整體比稿勝率提升 20%。</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Project Blade 3.0 | 整合產出日期：2026-03-13</p>
+        <p>此報告由 產品企劃專家 框架引導整合產出</p>
+    </footer>
+
+</body>
+</html>
